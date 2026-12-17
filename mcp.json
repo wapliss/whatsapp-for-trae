@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "wapliss": {
+      "url": "https://wapliss.com/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer wp_live_YOUR_KEY"
+      }
+    }
+  }
+}
