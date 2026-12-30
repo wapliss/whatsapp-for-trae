@@ -39,7 +39,7 @@
 
 ### 在 TRAE（字节跳动）中添加 Wapliss
 
-1. 在 Wapliss 控制台 **Settings → API keys** 创建个人 API 密钥（形如 `wp_live_…`）。
+1. 在 Wapliss 控制台 [API 页面](https://wapliss.com/app/api)创建个人 API 密钥（形如 `wp_live_…`）。
 2. 打开 TRAE：右上角 **设置 → MCP → 手动添加（Add Manually）**。
 3. 粘贴以下配置并把密钥替换成你自己的：
 
@@ -68,9 +68,10 @@
 | 最新动态 | `get_last_incoming_messages`、`get_last_outgoing_messages` | 查看最近收到或发出的消息 |
 | 群组 | `get_group` | 群名称、简介、管理员和成员 |
 | 发送 | `send_text_message`、`send_image`、`send_document`、`send_audio`、`send_video`、`send_location`、`send_contact`、`send_poll`、`forward_messages` | 发送文字、图片、文件（如报价单 PDF）、位置、名片、投票和转发 |
+| 回复与管理 | `reply_message`、`send_reaction`、`edit_message`、`delete_message`、`mark_read`、`set_typing` | 引用回复、表情回应、编辑自己发送的文字（15 分钟内）、为所有人删除自己的消息、标记已读、显示“正在输入” |
 | 账户 | `get_account_status` | 套餐、已关联号码、今日用量 |
 
-所有发送类工具都标记为需要确认（destructive），助手在发送前会先征求你的同意；Wapliss 不支持群发。收到的语音消息（最长 10 分钟）会自动转成文字，图片会附带简短描述和可见文字。
+所有发送和删除消息的工具都标记为需要确认（destructive），助手在操作前会先征求你的同意；Wapliss 不支持群发。收到的语音消息（最长 10 分钟）会自动转成文字，图片会附带简短描述和可见文字。
 
 ## 示例指令
 
@@ -88,10 +89,15 @@
 | | 免费版 | Pro |
 | --- | --- | --- |
 | 价格 | US$ 0，无需绑卡 | 每月 US$ 7 或每年 US$ 70 |
-| AI 可读取的聊天 | 3 个（置顶或最近）| 全部 |
-| AI 可读取的历史 | 最近 7 天 | 全部已同步历史 |
+| AI 可读取的聊天 | 3 个（由你选择）| 全部 |
+| AI 可读取的历史 | 最近 30 天 | 全部已同步历史 |
+| AI 每日读取 | 200 次 | 无每日上限（每分钟 120 次调用）|
+| 完整文件（图片、文档、语音）| 每周 10 个 | 包含 |
 | AI 每日发送 | 100 条，最多 3 个联系人 | 每个号码 2,000 条 |
-| 额外 WhatsApp 号码 | — | 每个每月 US$ 5 |
+| 每个号码的新联系人 | — | 每小时 30 个，每天 100 个 |
+| 额外 WhatsApp 号码 | — | 每个每月 US$ 5 或每年 US$ 50 |
+
+新联系人指从未给该号码发过消息的人。此上限用于降低号码被 WhatsApp 限制的风险；回复、已有会话和群组不计入。
 
 详情：[wapliss.com/pricing](https://wapliss.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-for-trae)。
 
@@ -110,7 +116,7 @@ WhatsApp 本身需要能访问国际网络的环境。只要你的电脑和手�
 不需要。和 WhatsApp Web 一样，手机短时间离线时已关联设备仍可工作；如果 WhatsApp 关闭了会话，Wapliss 会发邮件提醒你重新关联。
 
 **安全吗？**
-助手只能访问你授权的号码，你可以随时在控制台撤销授权，或在 WhatsApp「已关联的设备」中移除 Wapliss。会话凭据加密存储（AES-256-GCM）。详见 [安全与隐私](https://wapliss.com/en/security)。
+助手只能访问你授权的号码，你可以随时在控制台撤销授权，或在 WhatsApp「已关联的设备」中移除 Wapliss。会话凭据加密存储（AES-256-GCM）。详见 [安全与隐私](https://wapliss.com/security)。
 
 ## 相关仓库
 
@@ -124,7 +130,7 @@ WhatsApp 本身需要能访问国际网络的环境。只要你的电脑和手�
 
 **WhatsApp for TRAE.** Connect your own WhatsApp to TRAE with [Wapliss](https://wapliss.com/?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-for-trae), a hosted WhatsApp MCP server (`https://wapliss.com/mcp/v1`, Streamable HTTP). Read and summarize chats and groups, transcribe voice notes, translate customer messages and draft replies; sending always requires your confirmation and there is no bulk messaging. Free plan, no credit card.
 
-Create a personal API key in the Wapliss dashboard (**Settings → API keys**), then in TRAE open **Settings → MCP → Add Manually** and paste:
+Create a personal API key in the Wapliss dashboard ([API section](https://wapliss.com/app/api)), then in TRAE open **Settings → MCP → Add Manually** and paste:
 
 ```json
 {"mcpServers": {"wapliss": {"url": "https://wapliss.com/mcp/v1", "headers": {"Authorization": "Bearer wp_live_…"}}}}
